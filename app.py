@@ -1,4 +1,3 @@
-
 import streamlit as st
 import re
 from textblob import TextBlob
@@ -9,7 +8,6 @@ st.set_page_config(
     layout="centered"
 )
 
-# Attractive UI design
 st.markdown("""
 <style>
 .stApp {
@@ -79,7 +77,6 @@ div[data-testid="stAlert"] {
 </style>
 """, unsafe_allow_html=True)
 
-# Application title
 st.markdown(
     "<h1>📝 Spell Checker App</h1>",
     unsafe_allow_html=True
@@ -94,14 +91,12 @@ st.markdown(
 
 st.divider()
 
-# Input area
 text = st.text_area(
     "✍️ Enter your text below:",
     height=200,
     placeholder="Type or paste your paragraph here..."
 )
 
-# Function to check spelling
 def check_spelling(text):
     words = re.findall(r"\b[a-zA-Z]+\b", text)
     mistakes = {}
@@ -114,11 +109,9 @@ def check_spelling(text):
 
     return mistakes
 
-# Function to correct spelling
 def correct_text(text):
     return str(TextBlob(text).correct())
 
-# Check spelling button
 if st.button("🔍 Check Spelling", use_container_width=True):
 
     if text.strip() == "":
@@ -155,7 +148,6 @@ if st.button("🔍 Check Spelling", use_container_width=True):
                     unsafe_allow_html=True
                 )
 
-        # Corrected text
         st.markdown(
             "<h3 style='color:#047857;'>✅ Corrected Text</h3>",
             unsafe_allow_html=True
@@ -178,13 +170,11 @@ if st.button("🔍 Check Spelling", use_container_width=True):
             use_container_width=True
         )
 
-# Clear input
 if st.button("🗑️ Clear Text", use_container_width=True):
     st.rerun()
 
 st.divider()
 
-# Footer
 st.markdown(
     "<p style='text-align:center;color:#6366a5;'>"
     "💜 Spell Checker Application | Developed using Python and TextBlob"
